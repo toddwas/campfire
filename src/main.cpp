@@ -28,6 +28,11 @@
 #include "components/UITheme.h"
 #include "fontIds.h"
 
+#include "activities/network/NetworkModeSelectionActivity.h"
+#include "activities/network/CalibreConnectActivity.h"
+#include "activities/network/StorytellerConnectActivity.h"
+#include "activities/network/WifiSelectionActivity.h"
+
 HalDisplay display;
 HalGPIO gpio;
 MappedInputManager mappedInputManager(gpio);
@@ -215,7 +220,38 @@ void onGoToReader(const std::string& initialEpubPath) {
 
 void onGoToFileTransfer() {
   exitActivity();
-  enterNewActivity(new CrossPointWebServerActivity(renderer, mappedInputManager, onGoHome));
+  
+  // Launch the Menu instead of the Web Server directly
+  enterNewActivity(new NetworkModeSelectionActivity(
+      renderer, 
+      mappedInputManager,
+      // Handler for when the user picks an option:
+      [](NetworkMode mode) {
+          exitActivity();
+          switch (mode) {
+              case NetworkMode::JOIN_NETWORK:
+                  enterNewActivity(new WifiSelectionActivity(renderer, mappedInputManager, [](bool success) {
+                      onGoHome();
+                  }));
+                  break;
+                  
+              case NetworkMode::CONNECT_CALIBRE:
+                  enterNewActivity(new CalibreConnectActivity(renderer, mappedInputManager, onGoHome));
+                  break;
+                  
+              case NetworkMode::CONNECT_STORYTELLER:
+                  // REVERTED: Back to 3 arguments
+                  enterNewActivity(new StorytellerConnectActivity(renderer, mappedInputManager, onGoHome));
+                  break;
+                  
+              case NetworkMode::CREATE_HOTSPOT:
+                  enterNewActivity(new CrossPointWebServerActivity(renderer, mappedInputManager, onGoHome));
+                  break;
+          }
+      },
+      // Handler for "Back" button (onCancel):
+      onGoHome
+  ));
 }
 
 void onGoToSettings() {

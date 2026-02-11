@@ -2,23 +2,11 @@
 #include <freertos/FreeRTOS.h>
 #include <freertos/semphr.h>
 #include <freertos/task.h>
-
 #include <functional>
-
 #include "../Activity.h"
 
-// Enum for network mode selection
-enum class NetworkMode { JOIN_NETWORK, CONNECT_CALIBRE, CREATE_HOTSPOT };
+enum class NetworkMode { JOIN_NETWORK, CONNECT_CALIBRE, CONNECT_STORYTELLER, CREATE_HOTSPOT };
 
-/**
- * NetworkModeSelectionActivity presents the user with a choice:
- * - "Join a Network" - Connect to an existing WiFi network (STA mode)
- * - "Connect to Calibre" - Use Calibre wireless device transfers
- * - "Create Hotspot" - Create an Access Point that others can connect to (AP mode)
- *
- * The onModeSelected callback is called with the user's choice.
- * The onCancel callback is called if the user presses back.
- */
 class NetworkModeSelectionActivity final : public Activity {
   TaskHandle_t displayTaskHandle = nullptr;
   SemaphoreHandle_t renderingMutex = nullptr;
@@ -35,7 +23,8 @@ class NetworkModeSelectionActivity final : public Activity {
   explicit NetworkModeSelectionActivity(GfxRenderer& renderer, MappedInputManager& mappedInput,
                                         const std::function<void(NetworkMode)>& onModeSelected,
                                         const std::function<void()>& onCancel)
-      : Activity("NetworkModeSelection", renderer, mappedInput), onModeSelected(onModeSelected), onCancel(onCancel) {}
+      : Activity("NetworkModeSelection", renderer, mappedInput), 
+        onModeSelected(onModeSelected), onCancel(onCancel) {}
   void onEnter() override;
   void onExit() override;
   void loop() override;

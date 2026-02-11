@@ -1,3 +1,28 @@
+# Campfire - (Crosspoint + Storyteller) 🎧
+
+### Download Books Directly On Your Xteink X4 (No phone/hotspot) from anywhere in the world with a wifi connection + sync progress down to a few paragraphs.
+
+> **⚠️ Experimental Fork**
+> I "vibe coded" this integration to download my EPUB's from my [Storyteller Server](https://storyteller-platform.gitlab.io/storyteller/) with Crosspoint Reader.
+
+I built this on Crosspoint V0.16.0 - i'm working on getting it to Crosspoint V1.0 shortly - a lot of things have moved...
+
+**Key Changes:**
+* Under 'File Transfer' there's an option to 'Connect to Storyteller'. First time prompts you for Server URL (local ip or dns works well).
+* Inside an EPUB you can go to options and sync progress ( Device <--> Server ), surprisingly accurate considreing page sizes are different on all different devices, i'm usually within a few paragraphs from testing.
+
+**Why Storyteller?**
+* It's an awesome containersised self-hosted solution for syncing the position of your EPUBS & Audiobooks. It runs an AI once over both files on your server to match up word for word and publishes in the standarised EPUB3 format to keep both in sync.
+* I can read on my Xteink X4 at night, get up jump in my car in the morning and the Audiobook will be at the same position.
+
+Thanks Crosspoint team, you guys are amazing ❤️
+Thanks Xteink team, awesome hardware ❤️
+
+---
+
+*(Original Crosspoint Reader README follows below)*
+
+
 # CrossPoint Reader
 
 Firmware for the **Xteink X4** e-paper display reader (unaffiliated with Xteink).
